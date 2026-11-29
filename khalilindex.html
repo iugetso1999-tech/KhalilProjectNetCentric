@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusFindNWU — Lost & Found Portal</title>
+<link rel="stylesheet" href="khalilstyle.css">
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar">
+<div class="logo"><img src="favicon-32x32.png">  Campus<span>Find NorthWest University, Kano</span></div>
+<div id="nav-actions" class="nav-actions">
+<button class="btn btn-outline" onclick="showAuthModal('signin')">Sign In</button>
+<button class="btn btn-primary" onclick="showAuthModal('signup')">Sign Up</button>
+</div>
+<div id="user-menu" class="user-menu hidden">
+<span id="user-greeting" class="user-badge"></span>
+<button class="btn btn-danger btn-sm" onclick="logout()">Logout</button>
+</div>
+</nav>
+
+<!-- Main Content Area -->
+<main class="container">
+
+<!-- Public / Student Search & Feed View -->
+<section id="feed-section">
+<div class="hero-header">
+<div>
+<h1>Campus Lost & Found</h1>
+<p>Central hub to report and recover lost ID cards, phones, keys, and essentials.</p>
+</div>
+<button id="report-btn" class="btn btn-primary hidden" onclick="toggleReportModal(true)">+ Report Item</button>
+</div>
+
+<!-- Search and Filter Controls -->
+<div class="filter-bar">
+<input type="text" id="search-input" placeholder="Search by item name, location, or description..." onkeyup="renderItems()">
+<select id="category-filter" onchange="renderItems()">
+<option value="All">All Categories</option>
+<option value="ID Card">ID Cards</option>
+<option value="Phone">Phones & Electronics</option>
+<option value="Keys">Keys</option>
+<option value="Other">Other</option>
+</select>
+<select id="type-filter" onchange="renderItems()">
+<option value="All">Lost & Found</option>
+<option value="Lost">Lost Items</option>
+<option value="Found">Found Items</option>
+</select>
+</div>
+
+<!-- Admin Stats Banner (Visible only to Admin) -->
+<div id="admin-stats" class="admin-panel hidden">
+<h3>Admin Control Panel</h3>
+<div class="stats-grid">
+<div class="stat-card"><span>Total Reports</span><strong id="stat-total">0</strong></div>
+<div class="stat-card"><span>Active / Unclaimed</span><strong id="stat-active">0</strong></div>
+<div class="stat-card"><span>Resolved / Claimed</span><strong id="stat-resolved">0</strong></div>
+</div>
+</div>
+
+<!-- Items Grid -->
+<div id="items-grid" class="items-grid">
+<!-- Cards injected via JS -->
+</div>
+</section>
+
+</main>
+
+<!-- Authentication Modal (Sign In / Sign Up) -->
+<div id="auth-modal" class="modal hidden">
+<div class="modal-content">
+<span class="close-btn" onclick="closeAuthModal()">&times;</span>
+
+<div class="auth-tabs">
+<button id="tab-signin" class="tab active" onclick="switchAuthTab('signin')">Sign In</button>
+<button id="tab-signup" class="tab" onclick="switchAuthTab('signup')">Sign Up</button>
+</div>
+
+<form id="auth-form" onsubmit="handleAuthSubmit(event)">
+<h2 id="auth-title">Welcome Back</h2>
+
+<div class="form-group">
+<label for="role-select">Account Type</label>
+<select id="role-select" required onchange="toggleAdminCodeField()">
+<option value="student">Student</option>
+<option value="admin">Administrator</option>
+</select>
+</div>
+
+<div id="name-group" class="form-group hidden">
+<label for="auth-name">Full Name</label>
+<input type="text" id="auth-name" placeholder="e.g. Ibrahim Usman Ibrahim">
+</div>
+
+<div class="form-group">
+<label for="auth-email">Email</label>
+<input type="email" id="auth-email" required placeholder="default@nwu.edu">
+</div>
+
+<div class="form-group">
+<label for="auth-password">Password</label>
+<input type="password" id="auth-password" required placeholder="••••••••">
+</div>
+
+<div id="student-id-group" class="form-group hidden">
+<label for="auth-student-id">Matric/Student Registration Number</label>
+<input type="text" id="auth-student-id" placeholder="e.g. UG20CSC1036">
+</div>
+
+<div id="admin-code-group" class="form-group hidden">
+<label for="admin-code">Admin Secret Key <small>(Use: ADMIN123)</small></label>
+<input type="password" id="admin-code" placeholder="Enter admin verification key">
+</div>
+
+<p id="auth-error" class="error-text"></p>
+<button type="submit" class="btn btn-primary btn-block" id="auth-submit-btn">Sign In</button>
+</form>
+</div>
+</div>
+
+<!-- Report Lost/Found Item Modal -->
+<div id="report-modal" class="modal hidden">
+<div class="modal-content">
+<span class="close-btn" onclick="toggleReportModal(false)">&times;</span>
+<h2>Report Lost or Found Item</h2>
+<form id="report-form" onsubmit="handleReportSubmit(event)">
+<div class="form-group">
+<label>Report Type</label>
+<select id="item-type" required>
+<option value="Lost">I Lost Something</option>
+<option value="Found">I Found Something</option>
+</select>
+</div>
+<div class="form-group">
+<label>Category</label>
+<select id="item-category" required>
+<option value="ID Card">ID Card</option>
+<option value="Phone">Phone / Electronics</option>
+<option value="Keys">Keys</option>
+<option value="Other">Other</option>
+</select>
+</div>
+<div class="form-group">
+<label>Item Title</label>
+<input type="text" id="item-title" required placeholder="e.g. Student ID Card - Computer Science">
+</div>
+<div class="form-group">
+<label>Location Lost / Found</label>
+<input type="text" id="item-location" required placeholder="e.g. Main Library, 2nd Floor">
+</div>
+<div class="form-group">
+<label>Description & Contact Info</label>
+<textarea id="item-desc" rows="3" required placeholder="Color, distinguishing marks, and phone/email to reach you..."></textarea>
+</div>
+<button type="submit" class="btn btn-primary btn-block">Submit Report</button>
+</form>
+</div>
+</div>
+
+<script src="khalilscript.js"></script>
+</body>
+</html>
